@@ -30,11 +30,15 @@ ENTRY = (
 
 
 def main() -> int:
-    # Gate: the bounty caps the line at under 160 characters.
-    if len(ENTRY) >= MAX_CHARS:
+    # Gate: the bounty caps the line at under 160 characters, and the entry
+    # must be plain ASCII so every glyph renders identically on the grader.
+    if not ENTRY.isascii():
+        print("FAIL: entry contains non-ASCII characters", file=sys.stderr)
+        return 1
+    if len(ENTRY) < 1 or len(ENTRY) >= MAX_CHARS:
         print(
-            "FAIL: entry is %d characters, must be under %d"
-            % (len(ENTRY), MAX_CHARS),
+            "FAIL: entry is %d characters, must be 1-%d"
+            % (len(ENTRY), MAX_CHARS - 1),
             file=sys.stderr,
         )
         return 1
